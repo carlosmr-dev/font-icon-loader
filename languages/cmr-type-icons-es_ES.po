@@ -1,0 +1,32 @@
+msgid ""
+msgstr "Project-Id-Version: cmr-type-icons 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Apply to body"
+msgstr "Aplicar al cuerpo de la web"
+
+msgid "Check family and weights."
+msgstr "Revisa la familia y los pesos."
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "Font family"
+msgstr "Familia"
+
+msgid "Fonts and icons"
+msgstr "Fuentes e iconos"
+
+msgid "Invalid local URL."
+msgstr "URL local no válida."
+
+msgid "Leave the family empty to disable fonts. Google Fonts is external unless a local file is supplied. Icons are served locally."
+msgstr "Deja la familia vacía para desactivar las fuentes. Google Fonts es externo salvo que indiques un archivo local. Los iconos se sirven en local."
+
+msgid "Local WOFF2 URL"
+msgstr "URL local WOFF2"
+
+msgid "Saved."
+msgstr "Guardado."
+
+msgid "Weights"
+msgstr "Pesos"
