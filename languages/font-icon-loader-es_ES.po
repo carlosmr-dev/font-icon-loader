@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: cmr-type-icons 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+msgstr "Project-Id-Version: font-icon-loader 1.0.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
 
 msgid "Apply to body"
 msgstr "Aplicar al cuerpo de la web"

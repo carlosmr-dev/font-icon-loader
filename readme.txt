@@ -1,4 +1,4 @@
-=== CMR Type & Icons ===
+=== Font & Icon Loader ===
 Contributors: carlosmr96
 Donate link: https://www.paypal.me/carlosmr96/5
 Tags: fonts, icons, typography

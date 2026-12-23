@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: CMR Type & Icons
+ * Plugin Name: Font & Icon Loader
  * Description: Load a local font or Google Fonts and a pinned Font Awesome Free release.
  * Version: 1.0.0
  * Requires at least: 6.0
@@ -9,7 +9,7 @@
  * Author URI: https://carlosmr.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: cmr-type-icons
+ * Text Domain: font-icon-loader
  * Domain Path: /languages
  */
 
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
     // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'cmr-type-icons', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    load_plugin_textdomain( 'font-icon-loader', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }, 0 );
 
 function versions() {
@@ -36,19 +36,19 @@ function options() {
 
 add_action( 'admin_menu', static function () {
     if ( ! allowed() ) return;
-    add_options_page( 'CMR Type & Icons', __('Fonts and icons', 'cmr-type-icons'), 'manage_options', 'cmr-type-icons', static function () {
+    add_options_page( 'Font & Icon Loader', __('Fonts and icons', 'font-icon-loader'), 'manage_options', 'cmr-type-icons', static function () {
         if ( ! allowed() ) return;
         $o = options();
-        echo '<div class="wrap"><h1>CMR Type & Icons</h1>';
-        if ( isset( $_GET['saved'] ) ) echo '<div class="notice notice-success"><p>' . esc_html( __('Saved.', 'cmr-type-icons') ) . '</p></div>';
+        echo '<div class="wrap"><h1>Font & Icon Loader</h1>';
+        if ( isset( $_GET['saved'] ) ) echo '<div class="notice notice-success"><p>' . esc_html( __('Saved.', 'font-icon-loader') ) . '</p></div>';
         echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="cmr_type_icons">';
         wp_nonce_field( 'cmr_type_icons' );
-        echo '<p>' . esc_html( __('Leave the family empty to disable fonts. Google Fonts is external unless a local file is supplied. Icons are served locally.', 'cmr-type-icons') ) . '</p>';
-        foreach ( array( 'family' => __('Font family', 'cmr-type-icons'), 'weights' => __('Weights', 'cmr-type-icons'), 'file' => __('Local WOFF2 URL', 'cmr-type-icons') ) as $k => $label ) {
+        echo '<p>' . esc_html( __('Leave the family empty to disable fonts. Google Fonts is external unless a local file is supplied. Icons are served locally.', 'font-icon-loader') ) . '</p>';
+        foreach ( array( 'family' => __('Font family', 'font-icon-loader'), 'weights' => __('Weights', 'font-icon-loader'), 'file' => __('Local WOFF2 URL', 'font-icon-loader') ) as $k => $label ) {
             echo '<p><label>' . esc_html( $label ) . '<br><input class="regular-text" name="' . esc_attr( $k ) . '" value="' . esc_attr( $o[$k] ?? ( 'weights' === $k ? '400,700' : '' ) ) . '"></label></p>';
         }
-        echo '<p><label><input type="checkbox" name="body"' . checked( ! empty( $o['body'] ), true, false ) . '>' . esc_html( __('Apply to body', 'cmr-type-icons') ) . '</label></p>';
-        echo '<label>Font Awesome Free <select name="icons"><option value="">' . esc_html( __('Disabled', 'cmr-type-icons') ) . '</option>';
+        echo '<p><label><input type="checkbox" name="body"' . checked( ! empty( $o['body'] ), true, false ) . '>' . esc_html( __('Apply to body', 'font-icon-loader') ) . '</label></p>';
+        echo '<label>Font Awesome Free <select name="icons"><option value="">' . esc_html( __('Disabled', 'font-icon-loader') ) . '</option>';
         foreach ( versions() as $version ) echo '<option' . selected( $o['icons'] ?? '', $version, false ) . '>' . esc_html( $version ) . '</option>';
         echo '</select></label>';
         submit_button();
@@ -64,8 +64,8 @@ add_action( 'admin_post_cmr_type_icons', static function () {
     $family = trim( $input['family'] ?? '' );
     $file = esc_url_raw( $input['file'] ?? '', array( 'http', 'https' ) );
     $weights = preg_replace( '/\s+/', '', $input['weights'] ?? '' ) ?: '400';
-    if ( ! preg_match( '/^[a-zA-Z0-9 -]{0,80}$/D', $family ) || ! preg_match( '/^[1-9]00(?:,[1-9]00)*$/D', $weights ) ) wp_die( esc_html( __('Check family and weights.', 'cmr-type-icons') ) );
-    if ( ! empty( $input['file'] ) && ( ! $file || wp_parse_url( $file, PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) || ! preg_match( '~^https?://[a-z0-9.:-]+/[a-z0-9%_./-]+\.woff2$~iD', $file ) ) ) wp_die( esc_html( __('Invalid local URL.', 'cmr-type-icons') ) );
+    if ( ! preg_match( '/^[a-zA-Z0-9 -]{0,80}$/D', $family ) || ! preg_match( '/^[1-9]00(?:,[1-9]00)*$/D', $weights ) ) wp_die( esc_html( __('Check family and weights.', 'font-icon-loader') ) );
+    if ( ! empty( $input['file'] ) && ( ! $file || wp_parse_url( $file, PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) || ! preg_match( '~^https?://[a-z0-9.:-]+/[a-z0-9%_./-]+\.woff2$~iD', $file ) ) ) wp_die( esc_html( __('Invalid local URL.', 'font-icon-loader') ) );
     $weights = array_unique( explode( ',', $weights ) );
     sort( $weights );
     $next = compact( 'family', 'file', 'weights' );

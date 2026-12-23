@@ -1,4 +1,4 @@
-# CMR Type & Icons
+# Font & Icon Loader
 
 Load a local font or Google Fonts and a pinned Font Awesome Free release.
 
@@ -8,7 +8,7 @@ Load a local font or Google Fonts and a pinned Font Awesome Free release.
 
 Ajustes → Fuentes e iconos. Para Google Fonts, indica por ejemplo Inter y 400,700. Para alojamiento local, indica también la URL de un WOFF2 propio. Font Awesome es independiente.
 
-Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/cmr-type-icons/`. No requiere compilación. Prueba primero en una web aislada.
+Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/font-icon-loader/`. No requiere compilación. Prueba primero en una web aislada.
 
 ## Usage and limitations
 
@@ -20,7 +20,7 @@ External requests are opt-in. Google Fonts requests fonts.googleapis.com and fon
 
 ## Distribución
 
-La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **cmr-type-icons**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
+La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **font-icon-loader**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
 
 ## Verificación
 
